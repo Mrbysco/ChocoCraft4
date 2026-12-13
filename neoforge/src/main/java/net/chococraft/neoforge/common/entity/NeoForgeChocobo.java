@@ -4,13 +4,16 @@ import net.chococraft.common.entity.AbstractChocobo;
 import net.chococraft.common.items.ChocoboSaddleItem;
 import net.chococraft.neoforge.common.inventory.NeoForgeSaddleBagMenu;
 import net.chococraft.neoforge.common.inventory.SaddleItemStackHandler;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
@@ -20,8 +23,9 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
-public class NeoForgeChocobo extends AbstractChocobo {
+public class NeoForgeChocobo extends AbstractChocobo implements MenuProvider {
 
 	public final ItemStacksResourceHandler inventory = new ItemStacksResourceHandler(45) {
 
@@ -117,12 +121,18 @@ public class NeoForgeChocobo extends AbstractChocobo {
 			}
 
 			serverPlayer.nextContainerCounter();
-
-			serverPlayer.openMenu(new SimpleMenuProvider((ix, playerInventory, playerEntityx) ->
-					new NeoForgeSaddleBagMenu(ix, playerInventory, this), this.getDisplayName()), buf -> {
-				buf.writeUUID(getUUID());
-			});
+			serverPlayer.openMenu(this);
 		}
+	}
+
+	@Override
+	public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+		buffer.writeUUID(getUUID());
+	}
+
+	@Override
+	public @Nullable AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
+		return new NeoForgeSaddleBagMenu(i, inventory, this);
 	}
 
 	@Override
@@ -165,4 +175,5 @@ public class NeoForgeChocobo extends AbstractChocobo {
 	public ResourceHandler<ItemResource> getInventory() {
 		return this.inventory;
 	}
+
 }

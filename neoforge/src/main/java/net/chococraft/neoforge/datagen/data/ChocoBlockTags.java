@@ -1,6 +1,5 @@
 package net.chococraft.neoforge.datagen.data;
 
-import net.chococraft.Chococraft;
 import net.chococraft.registry.ModRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
@@ -12,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ChocoBlockTags extends BlockTagsProvider {
 	public ChocoBlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Chococraft.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

@@ -65,15 +65,15 @@ public class ModDatagenerator {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(ChocoBlockTags::new);
-		event.createProvider(ChocoItemTags::new);
+		event.addProvider(ChocoBlockTags::new);
+		event.addProvider(ChocoItemTags::new);
 
 //		generator.addProvider(true, new PatchouliProvider(packOutput, lookupProvider));
 
-		event.createProvider(ChocoEquipmentAssetProvider::new);
-		event.createProvider(ChocoLanguage::new);
-		event.createProvider(ChocoModels::new);
-		event.createProvider(ChocoSoundProvider::new);
+		event.addProvider(ChocoEquipmentAssetProvider::new);
+		event.addProvider(ChocoLanguage::new);
+		event.addProvider(ChocoModels::new);
+		event.addProvider(ChocoSoundProvider::new);
 	}
 
 	public static ResourceKey<BiomeModifier> createModifierKey(String name) {

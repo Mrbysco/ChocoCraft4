@@ -7,8 +7,8 @@ import net.chococraft.platform.Services;
 import net.chococraft.registry.ModRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -35,14 +35,13 @@ public class ChocoboInventoryScreen extends AbstractContainerScreen<SaddleBagMen
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		extractBackground(graphics, mouseX, mouseY, a);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
-		extractTooltip(graphics, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		extractBackground(graphics);
+		super.extractRenderState(graphics);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		Identifier texture = INV_TEXTURE_NULL;
 		ItemStack saddleStack = menu.getSlot(0).getItem();
 		if (!saddleStack.isEmpty()) {
@@ -60,12 +59,12 @@ public class ChocoboInventoryScreen extends AbstractContainerScreen<SaddleBagMen
 
 		int i = (this.width - this.imageWidth) / 2;
 		int j = (this.height - this.imageHeight) / 2;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, i - 24, j + 10, 0, 204, 27, 33, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, texture, i - 24, j + 10, 0, 204, 27, 33, 256, 256);
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, title, 8, 6, ARGB.opaque(0x888888), false);
 		graphics.text(font, this.playerInventoryTitle, 8, this.imageHeight - 96 + 2, ARGB.opaque(0x888888), false);
 	}

@@ -1,6 +1,7 @@
 package net.chococraft.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.chococraft.Chococraft;
 import net.chococraft.common.config.BreedingConfig;
 import net.chococraft.common.config.BreedingConfigReloadManager;
@@ -26,7 +27,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.fml.config.ModConfig;
 
 public class ChococraftFabric implements ModInitializer {
 	public static final Identifier OPEN_CHOCOBO_SCREEN = Chococraft.modLoc("open_chocobo_screen");
@@ -36,7 +36,7 @@ public class ChococraftFabric implements ModInitializer {
 	public void onInitialize() {
 		Chococraft.init();
 
-		ConfigRegistry.INSTANCE.register(Chococraft.MOD_ID, ModConfig.Type.COMMON, ChocoConfig.commonSpec);
+		ConfigRegistry.INSTANCE.register(Chococraft.MOD_ID, ModConfig.Type.LOCAL, ChocoConfig.commonSpec);
 
 //		breedingConfig = AutoConfig.register(FabricBreedingConfig.class, GsonConfigSerializer::new);
 

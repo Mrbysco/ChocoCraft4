@@ -8,8 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class SlotChocoboSaddle extends Slot {
-	public SlotChocoboSaddle(Container itemHandler, int index, int xPosition, int yPosition) {
-		super(itemHandler, index, xPosition, yPosition);
+	public SlotChocoboSaddle(Container itemHandler, int index, int xPosition, int yPosition, Section section) {
+		super(itemHandler, index, xPosition, yPosition, section);
 	}
 
 	@Override

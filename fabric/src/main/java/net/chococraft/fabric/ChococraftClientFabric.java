@@ -1,6 +1,6 @@
 package net.chococraft.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
 import net.chococraft.Chococraft;
 import net.chococraft.ChococraftClient;
 import net.chococraft.client.gui.ChocoboInventoryScreen;
@@ -17,23 +17,27 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 
 public class ChococraftClientFabric implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		ConfigScreenFactoryRegistry.INSTANCE.register(Chococraft.MOD_ID, ConfigurationScreen::new);
+		ConfigScreenFactoryRegistry.INSTANCE.register(Chococraft.MOD_ID);
 
 		ModelLayerRegistry.registerModelLayer(ChococraftClient.CHOCOBO, AdultChocoboModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(ChococraftClient.CHICOBO, ChicoboModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(ChococraftClient.CHOCO_DISGUISE, ChocoDisguiseModel::createBodyLayer);
 
-		EntityRenderers.register(ModEntities.CHOCOBO.get(), ChocoboRenderer::new);
+		WritableRegistry<EntityRendererProvider<?>> entityRegistry =
+				(WritableRegistry<EntityRendererProvider<?>>) BuiltInClientRegistries.ENTITY_RENDERER;
+		EntityRenderers.register(entityRegistry, ModEntities.CHOCOBO.get(), ChocoboRenderer::new);
 
 		ChococraftClient.init();
 
@@ -46,7 +50,10 @@ public class ChococraftClientFabric implements ClientModInitializer {
 				ChocoboInventoryScreen.openInventory(payload.containerId(), abstractChocobo);
 			}
 		});
+
+		WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> screenRegistry =
+				(WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
 		ClientLifecycleEvents.CLIENT_STARTED.register(client ->
-				MenuScreens.register(ModMenus.CHOCOBO.get(), ChocoboInventoryScreen::new));
+				MenuScreens.register(screenRegistry, ModMenus.CHOCOBO.get(), ChocoboInventoryScreen::new));
 	}
 }

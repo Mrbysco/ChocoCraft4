@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 public class ChocoItemTags extends ItemTagsProvider {
 
 	public ChocoItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Chococraft.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

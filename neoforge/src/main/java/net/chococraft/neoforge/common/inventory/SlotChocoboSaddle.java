@@ -9,8 +9,8 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import org.jetbrains.annotations.NotNull;
 
 public class SlotChocoboSaddle extends ResourceHandlerSlot {
-	public SlotChocoboSaddle(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> slotModifier, int index, int xPosition, int yPosition) {
-		super(handler, slotModifier, index, xPosition, yPosition);
+	public SlotChocoboSaddle(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> slotModifier, int index, int xPosition, int yPosition, Section section) {
+		super(handler, slotModifier, index, xPosition, yPosition, section);
 	}
 
 	@Override

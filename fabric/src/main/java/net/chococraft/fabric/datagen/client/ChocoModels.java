@@ -1,6 +1,6 @@
 package net.chococraft.fabric.datagen.client;
 
-import dev.chococraft.registration.RegistryObject;
+import net.chococraft.registration.RegistryObject;
 import net.chococraft.common.blocks.GysahlGreenBlock;
 import net.chococraft.registry.ModRegistry;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -32,8 +32,8 @@ public class ChocoModels extends FabricModelProvider {
 
 	@Override
 	public void generateItemModels(ItemModelGenerators itemModels) {
-		for (RegistryObject<Item, ? extends Item> item : ModRegistry.ITEMS.getEntries()) {
-			if (item.asHolder().is(ModRegistry.STRAW_ITEM.getResourceKey()) || item.asHolder().is(ModRegistry.GYSAHL_GREEN_SEEDS.getResourceKey())) {
+		for (RegistryObject<? extends Item> item : ModRegistry.ITEMS.getEntries()) {
+			if (item.asHolder().is(ModRegistry.STRAW_ITEM.getId()) || item.asHolder().is(ModRegistry.GYSAHL_GREEN_SEEDS.getId())) {
 				continue;
 			}
 			itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);

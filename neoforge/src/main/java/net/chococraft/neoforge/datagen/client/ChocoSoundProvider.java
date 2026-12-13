@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 public class ChocoSoundProvider extends SoundDefinitionsProvider {
 
 	public ChocoSoundProvider(PackOutput packOutput) {
-		super(packOutput, Chococraft.MOD_ID);
+		super(packOutput);
 	}
 
 	@Override

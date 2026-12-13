@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class ChocoLanguage extends LanguageProvider {
 	public ChocoLanguage(PackOutput packOutput) {
-		super(packOutput, Chococraft.MOD_ID, "en_us");
+		super(packOutput, "en_us");
 	}
 
 	@Override

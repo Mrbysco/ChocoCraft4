@@ -1,10 +1,10 @@
 package net.chococraft.neoforge.datagen.data;
 
-import dev.chococraft.registration.RegistryObject;
 import net.chococraft.common.blocks.GysahlGreenBlock;
 import net.chococraft.registry.ModEntities;
 import net.chococraft.registry.ModRegistry;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
+import net.minecraft.core.Holder;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.world.entity.EntityType;
@@ -85,8 +85,9 @@ public class ChocoLoot {
 		}
 
 		@Override
-		protected Stream<EntityType<?>> getKnownEntityTypes() {
-			return ModEntities.ENTITY_TYPES.getEntries().stream().map(RegistryObject::get);
+		protected Stream<Holder.Reference<EntityType<?>>> getKnownEntityTypes() {
+			return ModEntities.ENTITY_TYPES.getEntries().stream()
+					.map((regOb) -> (Holder.Reference<EntityType<?>>) regOb.asHolder());
 		}
 	}
 }

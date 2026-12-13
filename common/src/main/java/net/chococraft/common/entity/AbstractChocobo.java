@@ -15,6 +15,7 @@ import net.chococraft.registry.ModRegistry;
 import net.chococraft.registry.ModSounds;
 import net.chococraft.utils.RandomHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -27,7 +28,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -306,7 +306,7 @@ public abstract class AbstractChocobo extends TamableAnimal implements HasCustom
 					if (isInWater()) {
 						if (this.getAbilityInfo().canWalkOnWater()) {
 							if (isUnderWater()) {
-								jumpInLiquid(FluidTags.WATER);
+								jumpInLiquid(BuiltInRegistries.FLUID.getOrThrow(FluidTags.WATER).stream().toList());
 							}
 						} else {
 							this.setDeltaMovement(this.getDeltaMovement().add(0.0, 0.01f + random.nextFloat() * 0.09f, 0.0));
@@ -427,7 +427,7 @@ public abstract class AbstractChocobo extends TamableAnimal implements HasCustom
 			// Wing rotations, control packet, client side
 			// Client side
 			this.destPos += (float) ((double) (this.onGround() ? -1 : 4) * 0.3D);
-			this.destPos = Mth.clamp(destPos, 0f, 1f);
+			this.destPos = Math.clamp(destPos, 0f, 1f);
 
 			if (!this.onGround()) this.wingRotDelta = Math.min(wingRotation, 1f);
 			this.wingRotDelta *= 0.9F;

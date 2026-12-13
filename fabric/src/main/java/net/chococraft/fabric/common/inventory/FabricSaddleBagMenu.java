@@ -38,12 +38,12 @@ public class FabricSaddleBagMenu extends SaddleBagMenu {
 		this.slots.clear();
 
 		// Saddle slot
-		this.addSlot(new SlotChocoboSaddle(chocobo.getInventory(), 0, -16, 18));
+		this.addSlot(new SlotChocoboSaddle(chocobo.getInventory(), 0, -16, 18, Slot.Section.INPUT));
 
 		//Chocobo inventory
 		for (int row = 0; row < 5; row++) {
 			for (int col = 0; col < 9; col++) {
-				this.addSlot(new Slot(chocobo.getInventory(), row * 9 + col + 1, 8 + col * 18, 18 + row * 18) {
+				this.addSlot(new Slot(chocobo.getInventory(), row * 9 + col + 1, 8 + col * 18, 18 + row * 18, Slot.Section.CONTAINER) {
 					@Override
 					public boolean isActive() {
 						ItemStack saddleStack = chocobo.getSaddle();
@@ -88,12 +88,12 @@ public class FabricSaddleBagMenu extends SaddleBagMenu {
 		//Player inventory
 		for (int row = 0; row < 3; ++row) {
 			for (int col = 0; col < 9; ++col) {
-				this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 122 + row * 18));
+				this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 122 + row * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int i = 0; i < 9; ++i) {
-			this.addSlot(new Slot(inventory, i, 8 + i * 18, 180));
+			this.addSlot(new Slot(inventory, i, 8 + i * 18, 180, Slot.Section.HOTBAR));
 		}
 	}
 

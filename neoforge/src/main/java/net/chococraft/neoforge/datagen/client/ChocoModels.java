@@ -1,7 +1,6 @@
 package net.chococraft.neoforge.datagen.client;
 
-import dev.chococraft.registration.RegistryObject;
-import net.chococraft.Chococraft;
+import net.chococraft.registration.RegistryObject;
 import net.chococraft.common.blocks.GysahlGreenBlock;
 import net.chococraft.registry.ModRegistry;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -19,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class ChocoModels extends ModelProvider {
 	public ChocoModels(PackOutput output) {
-		super(output, Chococraft.MOD_ID);
+		super(output);
 	}
 
 	@Override
@@ -31,8 +30,8 @@ public class ChocoModels extends ModelProvider {
 		blockModels.createCropBlock(ModRegistry.GYSAHL_GREEN.get(), GysahlGreenBlock.AGE,
 				0, 1, 2, 3, 4);
 
-		for (RegistryObject<Item, ? extends Item> item : ModRegistry.ITEMS.getEntries()) {
-			if (item.asHolder().is(ModRegistry.STRAW_ITEM.getResourceKey()) || item.asHolder().is(ModRegistry.GYSAHL_GREEN_SEEDS.getResourceKey())) {
+		for (RegistryObject<? extends Item> item : ModRegistry.ITEMS.getEntries()) {
+			if (item.asHolder().is(ModRegistry.STRAW_ITEM.getId()) || item.asHolder().is(ModRegistry.GYSAHL_GREEN_SEEDS.getId())) {
 				continue;
 			}
 			itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
