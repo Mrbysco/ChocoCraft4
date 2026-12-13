@@ -1,85 +1,70 @@
 {
   "type": "minecraft:block",
-  "functions": [
-    {
-      "function": "minecraft:explosion_decay"
-    }
-  ],
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "chococraft:gysahl_green_seeds"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "block": "chococraft:gysahl_green",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "age": "4"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "chococraft:gysahl_green",
+        "state": {
+          "age": "4"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "enchantment": "minecraft:fortune",
-              "formula": "minecraft:binomial_with_bonus_count",
-              "function": "minecraft:apply_bonus",
-              "parameters": {
-                "extra": 3,
-                "probability": 0.5714286
-              }
+          "modifier": {
+            "type": "minecraft:apply_bonus",
+            "enchantment": "minecraft:fortune",
+            "formula": "minecraft:binomial_with_bonus_count",
+            "parameters": {
+              "extra": 3,
+              "probability": 0.5714286
             }
-          ],
+          },
           "name": "chococraft:gysahl_green"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "block": "chococraft:gysahl_green",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "age": "4"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "chococraft:gysahl_green",
+        "state": {
+          "age": "4"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "chance": 0.15,
-              "condition": "minecraft:random_chance"
-            }
-          ],
+          "condition": {
+            "type": "minecraft:random_chance",
+            "chance": 0.15
+          },
           "name": "chococraft:loverly_gysahl_green"
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "chance": 0.05,
-              "condition": "minecraft:random_chance"
-            }
-          ],
+          "condition": {
+            "type": "minecraft:random_chance",
+            "chance": 0.05
+          },
           "name": "chococraft:gold_gysahl"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ]
 }

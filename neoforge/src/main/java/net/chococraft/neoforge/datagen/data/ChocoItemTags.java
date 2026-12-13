@@ -19,21 +19,21 @@ public class ChocoItemTags extends ItemTagsProvider {
 
 	@Override
 	protected void addTags(Provider provider) {
-		this.tag(Chococraft.REPAIRS_CHOCO_DISGUISE).add(ModRegistry.CHOCOBO_FEATHER.get());
-		this.tag(ItemTags.HEAD_ARMOR).add(ModRegistry.CHOCO_DISGUISE_HELMET.get());
-		this.tag(ItemTags.CHEST_ARMOR).add(ModRegistry.CHOCO_DISGUISE_CHESTPLATE.get());
-		this.tag(ItemTags.LEG_ARMOR).add(ModRegistry.CHOCO_DISGUISE_LEGGINGS.get());
-		this.tag(ItemTags.FOOT_ARMOR).add(ModRegistry.CHOCO_DISGUISE_BOOTS.get());
+		this.tag(Chococraft.REPAIRS_CHOCO_DISGUISE).add(ModRegistry.CHOCOBO_FEATHER.getResourceKey());
+		this.tag(ItemTags.HEAD_ARMOR).add(ModRegistry.CHOCO_DISGUISE_HELMET.getResourceKey());
+		this.tag(ItemTags.CHEST_ARMOR).add(ModRegistry.CHOCO_DISGUISE_CHESTPLATE.getResourceKey());
+		this.tag(ItemTags.LEG_ARMOR).add(ModRegistry.CHOCO_DISGUISE_LEGGINGS.getResourceKey());
+		this.tag(ItemTags.FOOT_ARMOR).add(ModRegistry.CHOCO_DISGUISE_BOOTS.getResourceKey());
 
-		this.tag(Tags.Items.SEEDS).add(ModRegistry.GYSAHL_GREEN_SEEDS.get());
+		this.tag(Tags.Items.SEEDS).add(ModRegistry.GYSAHL_GREEN_SEEDS.getResourceKey());
 
 		// Food tags
-		this.tag(Tags.Items.FOODS_COOKED_MEAT).add(ModRegistry.CHOCOBO_DRUMSTICK_COOKED.get());
-		this.tag(Tags.Items.FOODS_RAW_MEAT).add(ModRegistry.CHOCOBO_DRUMSTICK_RAW.get());
+		this.tag(Tags.Items.FOODS_COOKED_MEAT).add(ModRegistry.CHOCOBO_DRUMSTICK_COOKED.getResourceKey());
+		this.tag(Tags.Items.FOODS_RAW_MEAT).add(ModRegistry.CHOCOBO_DRUMSTICK_RAW.getResourceKey());
 		this.tag(Tags.Items.FOODS_VEGETABLE).add(
-				ModRegistry.GYSAHL_GREEN_ITEM.get(),
-				ModRegistry.PICKLED_GYSAHL_RAW.get(),
-				ModRegistry.PICKLED_GYSAHL_COOKED.get()
+				ModRegistry.GYSAHL_GREEN_ITEM.getResourceKey(),
+				ModRegistry.PICKLED_GYSAHL_RAW.getResourceKey(),
+				ModRegistry.PICKLED_GYSAHL_COOKED.getResourceKey()
 		);
 	}
 }

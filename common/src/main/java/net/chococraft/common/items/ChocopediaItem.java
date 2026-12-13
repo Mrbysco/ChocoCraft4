@@ -1,6 +1,5 @@
 package net.chococraft.common.items;
 
-import net.chococraft.Chococraft;
 import net.chococraft.platform.Services;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -18,7 +17,7 @@ public class ChocopediaItem extends Item {
 	public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
 		if (level.isClientSide()) {
 			if (Services.PLATFORM.isModLoaded("patchouli")) {
-				vazkii.patchouli.api.PatchouliAPI.get().openBookGUI(Chococraft.modLoc("chocopedia"));
+//				vazkii.patchouli.api.PatchouliAPI.get().openBookGUI(Chococraft.modLoc("chocopedia"));
 			} else {
 				net.chococraft.client.gui.ChocoboBookScreen.openScreen();
 			}

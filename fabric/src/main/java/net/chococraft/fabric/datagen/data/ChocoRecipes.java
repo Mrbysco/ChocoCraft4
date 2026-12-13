@@ -4,18 +4,16 @@ import net.chococraft.registry.ModRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -25,8 +23,8 @@ public class ChocoRecipes extends FabricRecipeProvider {
 	}
 
 	@Override
-	protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-		return new Provider(provider, recipeOutput);
+	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+		return new ChocoRecipes.Provider(recipes, advancements);
 	}
 
 	@Override
@@ -35,8 +33,9 @@ public class ChocoRecipes extends FabricRecipeProvider {
 	}
 
 	public static class Provider extends RecipeProvider {
-		public Provider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-			super(provider, recipeOutput);
+
+		protected Provider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+			super(recipeOutput, advancementOutput);
 		}
 
 		@Override
@@ -57,17 +56,17 @@ public class ChocoRecipes extends FabricRecipeProvider {
 
 			shaped(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE_PACK.get())
 					.pattern("TFT").pattern("WSW").pattern("TLT")
-					.define('L', Ingredient.of(tagSet(ConventionalItemTags.LEATHERS)))
-					.define('T', Ingredient.of(tagSet(ConventionalItemTags.STRINGS)))
-					.define('W', Items.WHITE_WOOL)
+					.define('L', tag(ConventionalItemTags.LEATHERS))
+					.define('T', tag(ConventionalItemTags.STRINGS))
+					.define('W', Items.WOOL.white())
 					.define('F', ModRegistry.CHOCOBO_FEATHER.get())
 					.define('S', ModRegistry.CHOCOBO_SADDLE_BAGS.get())
 					.unlockedBy("has_chocobo_saddle_bags", has(ModRegistry.CHOCOBO_SADDLE_BAGS.get())).save(output);
 
 			shaped(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE.get())
 					.pattern("TLT").pattern(" F ").define('F', ModRegistry.CHOCOBO_FEATHER.get())
-					.define('L', Ingredient.of(tagSet(ConventionalItemTags.LEATHERS)))
-					.define('T', Ingredient.of(tagSet(ConventionalItemTags.STRINGS)))
+					.define('L', tag(ConventionalItemTags.LEATHERS))
+					.define('T', tag(ConventionalItemTags.STRINGS))
 					.unlockedBy("has_chocobo_feather", has(ModRegistry.CHOCOBO_FEATHER.get())).save(output);
 			shapeless(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE.get())
 					.requires(Items.SADDLE).requires(ModRegistry.CHOCOBO_FEATHER.get())
@@ -77,12 +76,12 @@ public class ChocoRecipes extends FabricRecipeProvider {
 			shaped(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE_BAGS.get())
 					.pattern(" F ").pattern("LSL").pattern(" L ")
 					.define('F', ModRegistry.CHOCOBO_FEATHER.get())
-					.define('L', Ingredient.of(tagSet(ConventionalItemTags.LEATHERS)))
+					.define('L', tag(ConventionalItemTags.LEATHERS))
 					.define('S', ModRegistry.CHOCOBO_SADDLE.get())
 					.unlockedBy("has_chocobo_feather", has(ModRegistry.CHOCOBO_FEATHER.get())).save(output);
 
 			shapeless(RecipeCategory.MISC, ModRegistry.CHOCOBO_WHISTLE.get())
-					.requires(Ingredient.of(tagSet(ConventionalItemTags.GOLD_INGOTS))).requires(ModRegistry.CHOCOBO_FEATHER.get())
+					.requires(tag(ConventionalItemTags.GOLD_INGOTS)).requires(ModRegistry.CHOCOBO_FEATHER.get())
 					.unlockedBy("has_chocobo_feather", has(ModRegistry.CHOCOBO_FEATHER.get()))
 					.save(output);
 
@@ -95,8 +94,8 @@ public class ChocoRecipes extends FabricRecipeProvider {
 					.pattern("BGB").pattern("SES").pattern("WGW")
 					.define('B', Items.MILK_BUCKET).define('G', ModRegistry.GYSAHL_GREEN_ITEM.get())
 					.define('S', Items.SUGAR)
-					.define('E', Ingredient.of(tagSet(ConventionalItemTags.EGGS)))
-					.define('W', Ingredient.of(tagSet(ConventionalItemTags.WHEAT_CROPS)))
+					.define('E', tag(ConventionalItemTags.EGGS))
+					.define('W', tag(ConventionalItemTags.WHEAT_CROPS))
 					.unlockedBy("has_gysahl_green", has(ModRegistry.GYSAHL_GREEN_ITEM.get())).save(output);
 
 			shapeless(RecipeCategory.MISC, ModRegistry.GYSAHL_GREEN_SEEDS.get())
@@ -137,18 +136,14 @@ public class ChocoRecipes extends FabricRecipeProvider {
 
 
 			shapeless(RecipeCategory.MISC, ModRegistry.RED_GYSAHL.get())
-					.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(Ingredient.of(tagSet(ConventionalItemTags.RED_DYES)))
+					.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(tag(ConventionalItemTags.RED_DYES))
 					.unlockedBy("has_gysahl_green", has(ModRegistry.GYSAHL_GREEN_ITEM.get()))
 					.save(output);
 
 			shapeless(RecipeCategory.MISC, ModRegistry.PINK_GYSAHL.get())
-					.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(Ingredient.of(tagSet(ConventionalItemTags.PINK_DYES)))
+					.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(tag(ConventionalItemTags.PINK_DYES))
 					.unlockedBy("has_gysahl_green", has(ModRegistry.GYSAHL_GREEN_ITEM.get()))
 					.save(output);
-		}
-
-		private HolderSet<Item> tagSet(TagKey<Item> tagKey) {
-			return this.registries.lookupOrThrow(Registries.ITEM).getOrThrow(tagKey);
 		}
 	}
 }

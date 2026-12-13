@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:pink_gysahl"
+        "recipes": "chococraft:pink_gysahl"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

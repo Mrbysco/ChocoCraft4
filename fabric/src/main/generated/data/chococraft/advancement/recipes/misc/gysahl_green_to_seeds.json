@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:gysahl_green_to_seeds"
+        "recipes": "chococraft:gysahl_green_to_seeds"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

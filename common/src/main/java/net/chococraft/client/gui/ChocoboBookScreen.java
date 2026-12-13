@@ -42,7 +42,7 @@ public class ChocoboBookScreen extends Screen {
 	}
 
 	public static void openScreen() {
-		Minecraft.getInstance().setScreen(new ChocoboBookScreen());
+		Minecraft.getInstance().gui.setScreen(new ChocoboBookScreen());
 	}
 
 	@Override

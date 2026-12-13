@@ -140,7 +140,7 @@ public abstract class AbstractChocobo extends TamableAnimal implements HasCustom
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyIn, EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
-		if (levelAccessor.getBiome((new BlockPos(blockPosition().below()))).is(BiomeTags.IS_NETHER)) {
+		if (levelAccessor.getBiome(blockPosition().below()).is(BiomeTags.IS_NETHER)) {
 			this.setChocoboColor(ChocoboColor.FLAME);
 		}
 		this.finalizeChocobo(this);
@@ -636,7 +636,7 @@ public abstract class AbstractChocobo extends TamableAnimal implements HasCustom
 
 	@Override
 	public float getWalkTargetValue(BlockPos pos, LevelReader levelReader) {
-		if (this.level().getBiome((new BlockPos(blockPosition()))).is(BiomeTags.IS_NETHER))
+		if (this.level().getBiome(blockPosition()).is(BiomeTags.IS_NETHER))
 			return 0.0F;
 
 		return super.getWalkTargetValue(pos, levelReader);
@@ -683,7 +683,7 @@ public abstract class AbstractChocobo extends TamableAnimal implements HasCustom
 
 	public static boolean checkChocoboSpawnRules(EntityType<? extends AbstractChocobo> entityType, LevelAccessor levelAccessor,
 	                                             EntitySpawnReason spawnType, BlockPos pos, RandomSource randomSource) {
-		if (levelAccessor.getBiome(new BlockPos(pos)).is(BiomeTags.IS_NETHER)) {
+		if (levelAccessor.getBiome(pos).is(BiomeTags.IS_NETHER)) {
 			BlockPos blockpos = pos.below();
 			return spawnType == EntitySpawnReason.SPAWNER || levelAccessor.getBlockState(blockpos).isValidSpawn(levelAccessor, blockpos, entityType);
 		}

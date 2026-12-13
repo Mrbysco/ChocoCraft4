@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:chocobo_saddle_alt"
+        "recipes": "chococraft:chocobo_saddle_alt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

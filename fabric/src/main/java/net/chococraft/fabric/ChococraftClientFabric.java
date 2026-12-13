@@ -1,5 +1,7 @@
 package net.chococraft.fabric;
 
+import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
+import net.chococraft.Chococraft;
 import net.chococraft.ChococraftClient;
 import net.chococraft.client.gui.ChocoboInventoryScreen;
 import net.chococraft.client.models.armor.ChocoDisguiseModel;
@@ -19,11 +21,14 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 
 public class ChococraftClientFabric implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		ConfigScreenFactoryRegistry.INSTANCE.register(Chococraft.MOD_ID, ConfigurationScreen::new);
+
 		ModelLayerRegistry.registerModelLayer(ChococraftClient.CHOCOBO, AdultChocoboModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(ChococraftClient.CHICOBO, ChicoboModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(ChococraftClient.CHOCO_DISGUISE, ChocoDisguiseModel::createBodyLayer);

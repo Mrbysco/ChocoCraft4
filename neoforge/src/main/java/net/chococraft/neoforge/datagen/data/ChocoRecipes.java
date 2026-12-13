@@ -1,27 +1,20 @@
 package net.chococraft.neoforge.datagen.data;
 
 import net.chococraft.registry.ModRegistry;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.neoforge.common.Tags;
 
-import java.util.concurrent.CompletableFuture;
-
 public class ChocoRecipes extends RecipeProvider {
-	public ChocoRecipes(HolderLookup.Provider provider, RecipeOutput output) {
-		super(provider, output);
+	public ChocoRecipes(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+		super(recipeOutput, advancementOutput);
 	}
 
 	@Override
@@ -42,17 +35,17 @@ public class ChocoRecipes extends RecipeProvider {
 
 		shaped(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE_PACK.get())
 				.pattern("TFT").pattern("WSW").pattern("TLT")
-				.define('L', Ingredient.of(tagSet(Tags.Items.LEATHERS)))
-				.define('T', Ingredient.of(tagSet(Tags.Items.STRINGS)))
-				.define('W', Items.WHITE_WOOL)
+				.define('L', tag(Tags.Items.LEATHERS))
+				.define('T', tag(Tags.Items.STRINGS))
+				.define('W', Items.WOOL.white())
 				.define('F', ModRegistry.CHOCOBO_FEATHER.get())
 				.define('S', ModRegistry.CHOCOBO_SADDLE_BAGS.get())
 				.unlockedBy("has_chocobo_saddle_bags", has(ModRegistry.CHOCOBO_SADDLE_BAGS.get())).save(output);
 
 		shaped(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE.get())
 				.pattern("TLT").pattern(" F ").define('F', ModRegistry.CHOCOBO_FEATHER.get())
-				.define('L', Ingredient.of(tagSet(Tags.Items.LEATHERS)))
-				.define('T', Ingredient.of(tagSet(Tags.Items.STRINGS)))
+				.define('L', tag(Tags.Items.LEATHERS))
+				.define('T', tag(Tags.Items.STRINGS))
 				.unlockedBy("has_chocobo_feather", has(ModRegistry.CHOCOBO_FEATHER.get())).save(output);
 		shapeless(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE.get())
 				.requires(Items.SADDLE).requires(ModRegistry.CHOCOBO_FEATHER.get())
@@ -62,12 +55,12 @@ public class ChocoRecipes extends RecipeProvider {
 		shaped(RecipeCategory.MISC, ModRegistry.CHOCOBO_SADDLE_BAGS.get())
 				.pattern(" F ").pattern("LSL").pattern(" L ")
 				.define('F', ModRegistry.CHOCOBO_FEATHER.get())
-				.define('L', Ingredient.of(tagSet(Tags.Items.LEATHERS)))
+				.define('L', tag(Tags.Items.LEATHERS))
 				.define('S', ModRegistry.CHOCOBO_SADDLE.get())
 				.unlockedBy("has_chocobo_feather", has(ModRegistry.CHOCOBO_FEATHER.get())).save(output);
 
 		shapeless(RecipeCategory.MISC, ModRegistry.CHOCOBO_WHISTLE.get())
-				.requires(Ingredient.of(tagSet(Tags.Items.INGOTS_GOLD))).requires(ModRegistry.CHOCOBO_FEATHER.get())
+				.requires(tag(Tags.Items.INGOTS_GOLD)).requires(ModRegistry.CHOCOBO_FEATHER.get())
 				.unlockedBy("has_chocobo_feather", has(ModRegistry.CHOCOBO_FEATHER.get()))
 				.save(output);
 
@@ -80,8 +73,8 @@ public class ChocoRecipes extends RecipeProvider {
 				.pattern("BGB").pattern("SES").pattern("WGW")
 				.define('B', Items.MILK_BUCKET).define('G', ModRegistry.GYSAHL_GREEN_ITEM.get())
 				.define('S', Items.SUGAR)
-				.define('E', Ingredient.of(tagSet(Tags.Items.EGGS)))
-				.define('W', Ingredient.of(tagSet(Tags.Items.CROPS_WHEAT)))
+				.define('E', tag(Tags.Items.EGGS))
+				.define('W', tag(Tags.Items.CROPS_WHEAT))
 				.unlockedBy("has_gysahl_green", has(ModRegistry.GYSAHL_GREEN_ITEM.get())).save(output);
 
 		shapeless(RecipeCategory.MISC, ModRegistry.GYSAHL_GREEN_SEEDS.get())
@@ -122,33 +115,13 @@ public class ChocoRecipes extends RecipeProvider {
 
 
 		shapeless(RecipeCategory.MISC, ModRegistry.RED_GYSAHL.get())
-				.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(Ingredient.of(tagSet(Tags.Items.DYES_RED)))
+				.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(tag(Tags.Items.DYES_RED))
 				.unlockedBy("has_gysahl_green", has(ModRegistry.GYSAHL_GREEN_ITEM.get()))
 				.save(output);
 
 		shapeless(RecipeCategory.MISC, ModRegistry.PINK_GYSAHL.get())
-				.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(Ingredient.of(tagSet(Tags.Items.DYES_PINK)))
+				.requires(ModRegistry.GYSAHL_GREEN_ITEM.get()).requires(tag(Tags.Items.DYES_PINK))
 				.unlockedBy("has_gysahl_green", has(ModRegistry.GYSAHL_GREEN_ITEM.get()))
 				.save(output);
-	}
-
-	private HolderSet<Item> tagSet(TagKey<Item> tagKey) {
-		return this.registries.lookupOrThrow(Registries.ITEM).getOrThrow(tagKey);
-	}
-
-	public static class Runner extends RecipeProvider.Runner {
-		public Runner(PackOutput output, CompletableFuture<Provider> completableFuture) {
-			super(output, completableFuture);
-		}
-
-		@Override
-		protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-			return new ChocoRecipes(provider, recipeOutput);
-		}
-
-		@Override
-		public String getName() {
-			return "Statues Recipes";
-		}
 	}
 }

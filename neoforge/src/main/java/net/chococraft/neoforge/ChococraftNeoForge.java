@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 @Mod(Chococraft.MOD_ID)
 public class ChococraftNeoForge {
 	public ChococraftNeoForge(IEventBus eventBus, ModContainer container, Dist dist) {
-		container.registerConfig(ModConfig.Type.COMMON, ChocoConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, ChocoConfig.commonSpec);
 
 		ModModifiers.BIOME_MODIFIER_SERIALIZERS.register(eventBus);
 		ModDataSerializers.ENTITY_DATA_SERIALIZER.register(eventBus);
@@ -36,7 +36,6 @@ public class ChococraftNeoForge {
 	}
 
 	private void setup(final FMLCommonSetupEvent event) {
-		Chococraft.registerCompostables();
 		BreedingConfig.initializeConfig();
 	}
 

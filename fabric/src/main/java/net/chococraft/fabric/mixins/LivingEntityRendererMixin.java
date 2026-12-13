@@ -33,8 +33,8 @@ public abstract class LivingEntityRendererMixin<E extends LivingEntity, T extend
 
 	@Inject(method = "addLayer(Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z",
 			at = @At("RETURN"))
-	public final void chococraft_addLayer(RenderLayer<T, M> renderLayer, CallbackInfoReturnable<Boolean> cir) {
-		if (renderLayer instanceof HumanoidArmorLayer<?, ?, ?>) {
+	public final void chococraft_addLayer(RenderLayer<T, M> layer, CallbackInfoReturnable<Boolean> cir) {
+		if (layer instanceof HumanoidArmorLayer<?, ?, ?>) {
 			LivingEntityRenderer entityRenderer = (LivingEntityRenderer) (Object) this;
 			this.layers.add(new ChocodisguiseArmorLayer<>(entityRenderer, Minecraft.getInstance().getEntityModels()));
 		}

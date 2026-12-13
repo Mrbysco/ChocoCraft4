@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'idea'
     id 'maven-publish'
-    id "net.fabricmc.fabric-loom" version '1.16-SNAPSHOT'
+    id "net.fabricmc.fabric-loom" version '1.19-SNAPSHOT'
     id 'net.darkhax.curseforgegradle'
     id 'com.modrinth.minotaur'
 }
@@ -29,15 +29,13 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     implementation project(":common")
 
-//    modApi("dev.architectury:architectury-fabric:${architectury_version}")
-
     api("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_version}")
     implementation("com.terraformersmc:modmenu:${mod_menu_version}") {
         exclude(group: "eu.pb4")
     }
 
-    api "vazkii.patchouli:patchouli-fabric:${patchouli_version}"
-    implementation "vazkii.patchouli:patchouli-fabric:${patchouli_version}"
+//    api "vazkii.patchouli:patchouli-fabric:${patchouli_version}"
+//    implementation "vazkii.patchouli:patchouli-fabric:${patchouli_version}"
 }
 
 loom {
@@ -133,7 +131,7 @@ if (System.getenv().CURSEFORGE_KEY) {
 
         mainFile.addRequirement("fabric-api")
         mainFile.addRequirement("forge-config-api-port")
-        mainFile.addRequirement("patchouli-fabric")
+//        mainFile.addRequirement("patchouli-fabric")
     }
 }
 
@@ -154,7 +152,7 @@ if (System.getenv().MODRINTH_KEY) {
         dependencies {
             required.project "fabric-api"
             required.project "forge-config-api-port"
-            optional.project "patchouli"
+//            optional.project "patchouli"
         }
     }
 }

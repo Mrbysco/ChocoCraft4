@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:chocobo_drumstick_cooked_from_campfire_cooking"
+        "recipes": "chococraft:chocobo_drumstick_cooked_from_campfire_cooking"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

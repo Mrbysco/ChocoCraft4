@@ -2,7 +2,7 @@ plugins {
     id 'idea'
     id 'java'
     id 'maven-publish'
-    id "net.neoforged.moddev" version "2.0.141"
+    id "net.neoforged.moddev" version "2.0.150"
 }
 
 base {
@@ -38,7 +38,7 @@ dependencies {
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: "${mixinextras_version}"
 
     api("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${forge_config_api_version}")
-    compileOnly "vazkii.patchouli:patchouli-xplat:${patchouli_version}"
+//    compileOnly "vazkii.patchouli:patchouli-xplat:${patchouli_version}"
 }
 
 publishing {

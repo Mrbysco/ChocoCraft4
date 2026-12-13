@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:chocobo_drumstick_cooked"
+        "recipes": "chococraft:chocobo_drumstick_cooked"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

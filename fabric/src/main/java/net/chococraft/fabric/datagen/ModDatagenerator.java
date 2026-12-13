@@ -35,7 +35,7 @@ public class ModDatagenerator implements DataGeneratorEntrypoint {
 
 	@Override
 	public void buildRegistry(RegistrySetBuilder registryBuilder) {
-		registryBuilder.add(Registries.CONFIGURED_FEATURE, ModFeatures::configuredBootstrap);
+		registryBuilder.add(Registries.FEATURE, ModFeatures::featureBootstrap);
 		registryBuilder.add(Registries.PLACED_FEATURE, ModFeatures::placedBootstrap);
 	}
 }

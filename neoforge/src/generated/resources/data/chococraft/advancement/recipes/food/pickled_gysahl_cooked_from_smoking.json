@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:pickled_gysahl_cooked_from_smoking"
+        "recipes": "chococraft:pickled_gysahl_cooked_from_smoking"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:chocobo_saddle_pack"
+        "recipes": "chococraft:chocobo_saddle_pack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

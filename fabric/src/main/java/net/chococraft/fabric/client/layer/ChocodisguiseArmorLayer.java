@@ -64,8 +64,7 @@ public class ChocodisguiseArmorLayer<T extends HumanoidRenderState, M extends Hu
 					RenderTypes.armorCutoutNoCull(this.getArmorLocation()),
 					packedLight,
 					OverlayTexture.NO_OVERLAY,
-					renderState.outlineColor,
-					null);
+					renderState.outlineColor);
 
 		}
 	}

@@ -5,25 +5,21 @@ import net.chococraft.common.config.ChocoConfig;
 import net.chococraft.registry.ModEntities;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.util.valueproviders.VeryBiasedToBottomInt;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.MobSpawnSettings;
-import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.MobSpawnSettingsBuilder;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo.BiomeInfo.Builder;
 
 public record AddChocoboModifier(HolderSet<Biome> biomes) implements BiomeModifier {
 	@Override
-	public void modify(Holder<Biome> biome, Phase phase, Builder builder) {
+	public void modify(RegistryAccess registries, Holder<Biome> biome, Phase phase, Builder builder) {
 		if (phase == Phase.ADD && this.biomes.contains(biome)) {
 			MobSpawnSettingsBuilder spawns = builder.getMobSpawnSettings();
-
-			MobSpawnSettings.SpawnerData spawner = new SpawnerData(ModEntities.CHOCOBO.get(),
-					ChocoConfig.COMMON.chocoboPackSizeMin.get(),
-					ChocoConfig.COMMON.chocoboPackSizeMax.get());
-			EntityType<?> type = spawner.type();
-			spawns.addSpawn(type.getCategory(), ChocoConfig.COMMON.chocoboSpawnWeight.get(), spawner);
+			spawns.addSpawn(ModEntities.CHOCOBO.get(), ChocoConfig.COMMON.chocoboSpawnWeight.get(),
+					VeryBiasedToBottomInt.of(ChocoConfig.COMMON.chocoboPackSizeMin.get(), ChocoConfig.COMMON.chocoboPackSizeMax.get())
+			);
 		}
 	}
 

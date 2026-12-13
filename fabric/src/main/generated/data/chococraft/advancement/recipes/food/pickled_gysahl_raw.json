@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:pickled_gysahl_raw"
+        "recipes": "chococraft:pickled_gysahl_raw"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

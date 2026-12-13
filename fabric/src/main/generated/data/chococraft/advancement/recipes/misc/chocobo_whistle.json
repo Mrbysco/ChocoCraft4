@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:chocobo_whistle"
+        "recipes": "chococraft:chocobo_whistle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -31,7 +31,7 @@ public class ChocoboInventoryScreen extends AbstractContainerScreen<SaddleBagMen
 		Player player = Minecraft.getInstance().player;
 		SaddleBagMenu saddleContainer = Services.PLATFORM.constructMenu(windowId, player.getInventory(), chocobo);
 		player.containerMenu = saddleContainer;
-		Minecraft.getInstance().setScreen(new ChocoboInventoryScreen(saddleContainer, player.getInventory(), chocobo.getDisplayName()));
+		Minecraft.getInstance().gui.setScreen(new ChocoboInventoryScreen(saddleContainer, player.getInventory(), chocobo.getDisplayName()));
 	}
 
 	@Override

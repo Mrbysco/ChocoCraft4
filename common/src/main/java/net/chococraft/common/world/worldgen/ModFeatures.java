@@ -6,22 +6,19 @@ import net.chococraft.registry.ModRegistry;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
+import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 
 import java.util.List;
@@ -29,15 +26,14 @@ import java.util.List;
 public class ModFeatures {
 	protected static final BlockState GYSAHL_GREEN = ModRegistry.GYSAHL_GREEN.get().defaultBlockState().setValue(GysahlGreenBlock.AGE, GysahlGreenBlock.MAX_AGE);
 
-	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_GYSAHL_GREEN = createConfiguredKey("patch_gysahl_green");
+	public static final ResourceKey<Feature> PATCH_GYSAHL_GREEN = createKey("patch_gysahl_green");
 
-	public static ResourceKey<ConfiguredFeature<?, ?>> createConfiguredKey(String path) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, Chococraft.modLoc(path));
+	public static ResourceKey<Feature> createKey(String path) {
+		return ResourceKey.create(Registries.FEATURE, Chococraft.modLoc(path));
 	}
 
-	public static void configuredBootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-		FeatureUtils.register(context, PATCH_GYSAHL_GREEN, Feature.SIMPLE_BLOCK,
-				new SimpleBlockConfiguration(BlockStateProvider.simple(GYSAHL_GREEN)));
+	public static void featureBootstrap(BootstrapContext<Feature> context) {
+		context.register(PATCH_GYSAHL_GREEN, new SimpleBlockFeature(BlockStateProvider.of(GYSAHL_GREEN)));
 	}
 
 	public static final ResourceKey<PlacedFeature> PLACED_PATCH_GYSAHL_GREEN = createPlacedFeature("patch_gysahl_green");
@@ -47,15 +43,15 @@ public class ModFeatures {
 	}
 
 	public static void placedBootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> features = context.lookup(Registries.FEATURE);
 
-		PlacementUtils.register(context, PLACED_PATCH_GYSAHL_GREEN, holdergetter.getOrThrow(PATCH_GYSAHL_GREEN),
+		PlacementUtils.register(context, PLACED_PATCH_GYSAHL_GREEN, features.getOrThrow(PATCH_GYSAHL_GREEN),
 				List.of(
 						InSquarePlacement.spread(),
 						PlacementUtils.HEIGHTMAP,
 						BiomeFilter.biome(),
 						CountPlacement.of(64),
-						RandomOffsetPlacement.ofTriangle(6, 2),
+						OffsetPlacement.ofTriangle(6, 2),
 						BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
 						RarityFilter.onAverageOnceEvery(32)
 				)

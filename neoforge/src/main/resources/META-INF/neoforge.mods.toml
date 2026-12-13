@@ -9,7 +9,7 @@ version="${file.jarVersion}"
 displayName="Chococraft 4"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/chococraft"
 authors="Mrbysco, Xalcon, Slayer5934, balika011"
-logoFile="icon.png"
+iconFile="icon.png"
 credits="Thanks to EddieV for the original Chococraft, ArnoSaxena(Torojimas) and clienthax for maintaining it"
 description='''
 Chocobos in Minecraft
@@ -18,13 +18,13 @@ Chocobos in Minecraft
 [[dependencies.chococraft]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1.1,)"
+versionRange = "[26.3,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.chococraft]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1.1.0-beta,)"
+versionRange = "[26.3.0.0-beta,)"
 ordering = "NONE"
 side = "BOTH"

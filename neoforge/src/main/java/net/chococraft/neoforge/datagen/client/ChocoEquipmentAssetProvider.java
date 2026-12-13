@@ -17,10 +17,10 @@ public class ChocoEquipmentAssetProvider extends EquipmentAssetProvider {
 
   @Override
   protected void registerModels(BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo> output) {
-    output.accept(ModArmorMaterial.CHOCO_DISGUISE.assetId(), onlyHumanoid("chocodisguise"));
+    output.accept(ModArmorMaterial.CHOCO_DISGUISE.assetId(), onlyHumanoidInfo("chocodisguise"));
   }
 
-  public static EquipmentClientInfo onlyHumanoid(String name) {
+  public static EquipmentClientInfo onlyHumanoidInfo(String name) {
     return EquipmentClientInfo.builder()
       .addLayers(EquipmentClientInfo.LayerType.HUMANOID,
         EquipmentClientInfo.Layer.leatherDyeable(Chococraft.modLoc(name), false)

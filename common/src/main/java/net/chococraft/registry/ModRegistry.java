@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModRegistry {
 	public static final RegistrationProvider<Block> BLOCKS = RegistrationProvider.get(BuiltInRegistries.BLOCK, Chococraft.MOD_ID);
@@ -52,15 +53,15 @@ public class ModRegistry {
 	public static final RegistryObject<Item, ChocoboSpawnEggItem> FLAME_CHOCOBO_SPAWN_EGG = ITEMS.register("flame_chocobo_spawn_egg", () -> new ChocoboSpawnEggItem(itemBuilder("flame_chocobo_spawn_egg"), ChocoboColor.FLAME));
 
 
-	public static final RegistryObject<Item, CustomBlockNamedItem> GYSAHL_GREEN_SEEDS = ITEMS.register("gysahl_green_seeds", () -> new CustomBlockNamedItem(ModRegistry.GYSAHL_GREEN, itemBuilder("gysahl_green_seeds")));
+	public static final RegistryObject<Item, CustomBlockNamedItem> GYSAHL_GREEN_SEEDS = ITEMS.register("gysahl_green_seeds", () -> new CustomBlockNamedItem(ModRegistry.GYSAHL_GREEN, itemBuilder("gysahl_green_seeds").compostable(ContextIntProviders.COMPOSTABLE_LOW)));
 
-	public static final RegistryObject<Item, Item> GYSAHL_GREEN_ITEM = ITEMS.register("gysahl_green", () -> new Item(itemBuilder("gysahl_green").food(ModFoods.GYSAHL_GREEN)));
+	public static final RegistryObject<Item, Item> GYSAHL_GREEN_ITEM = ITEMS.register("gysahl_green", () -> new Item(itemBuilder("gysahl_green").compostable(ContextIntProviders.COMPOSTABLE_MEDIUM).food(ModFoods.GYSAHL_GREEN)));
 	public static final RegistryObject<Item, Item> CHOCOBO_WHISTLE = ITEMS.register("chocobo_whistle", () -> new Item(itemBuilder("chocobo_whistle")));
 	public static final RegistryObject<Item, Item> CHOCOBO_FEATHER = ITEMS.register("chocobo_feather", () -> new Item(itemBuilder("chocobo_feather")));
-	public static final RegistryObject<Item, Item> LOVERLY_GYSAHL_GREEN = ITEMS.register("loverly_gysahl_green", () -> new Item(itemBuilder("loverly_gysahl_green")));
-	public static final RegistryObject<Item, Item> GOLD_GYSAHL = ITEMS.register("gold_gysahl", () -> new Item(itemBuilder("gold_gysahl")));
-	public static final RegistryObject<Item, Item> RED_GYSAHL = ITEMS.register("red_gysahl", () -> new Item(itemBuilder("red_gysahl")));
-	public static final RegistryObject<Item, Item> PINK_GYSAHL = ITEMS.register("pink_gysahl", () -> new Item(itemBuilder("pink_gysahl")));
+	public static final RegistryObject<Item, Item> LOVERLY_GYSAHL_GREEN = ITEMS.register("loverly_gysahl_green", () -> new Item(itemBuilder("loverly_gysahl_green").compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+	public static final RegistryObject<Item, Item> GOLD_GYSAHL = ITEMS.register("gold_gysahl", () -> new Item(itemBuilder("gold_gysahl").compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+	public static final RegistryObject<Item, Item> RED_GYSAHL = ITEMS.register("red_gysahl", () -> new Item(itemBuilder("red_gysahl").compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+	public static final RegistryObject<Item, Item> PINK_GYSAHL = ITEMS.register("pink_gysahl", () -> new Item(itemBuilder("pink_gysahl").compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
 
 	public static final RegistryObject<Item, Item> CHOCOBO_DRUMSTICK_RAW = ITEMS.register("chocobo_drumstick_raw", () -> new Item(itemBuilder("chocobo_drumstick_raw").food(ModFoods.CHOCOBO_DRUMSTICK_RAW)));
 	public static final RegistryObject<Item, Item> CHOCOBO_DRUMSTICK_COOKED = ITEMS.register("chocobo_drumstick_cooked", () -> new Item(itemBuilder("chocobo_drumstick_cooked").food(ModFoods.CHOCOBO_DRUMSTICK_COOKED)));

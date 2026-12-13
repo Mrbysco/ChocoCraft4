@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chococraft:choco_disguise_helmet"
+        "recipes": "chococraft:choco_disguise_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

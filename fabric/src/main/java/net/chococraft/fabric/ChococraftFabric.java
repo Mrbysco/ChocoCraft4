@@ -77,8 +77,6 @@ public class ChococraftFabric implements ModInitializer {
 			return InteractionResult.PASS;
 		});
 
-		Chococraft.registerCompostables();
-
 		FabricDefaultAttributeRegistry.register(ModEntities.CHOCOBO.get(), FabricChocobo.createAttributes());
 	}
 }

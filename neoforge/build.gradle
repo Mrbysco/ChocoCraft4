@@ -3,7 +3,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id "net.neoforged.moddev" version "2.0.141"
+    id "net.neoforged.moddev" version "2.0.150"
     id 'net.darkhax.curseforgegradle'
     id 'com.modrinth.minotaur'
 }
@@ -59,7 +59,6 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
-            sourceSet sourceSets.test
         }
     }
 }
@@ -75,19 +74,16 @@ configurations {
 }
 
 dependencies {
-    implementation "net.neoforged:neoforge:${neo_version}"
     compileOnly project(":common")
-
-//    implementation "dev.architectury:architectury-neoforge:${architectury_version}"
 
     compileOnly "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
     testCompileOnly "mezz.jei:jei-${jei_minecraft}-common:${jei_version}"
 
-    compileOnly "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
-    localRuntime "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
-
-    compileOnly "xyz.brassgoggledcoders:PatchouliProvider:${patchouli_provider_version}"
-    localRuntime "xyz.brassgoggledcoders:PatchouliProvider:${patchouli_provider_version}"
+//    compileOnly "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
+//    localRuntime "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
+//
+//    compileOnly "xyz.brassgoggledcoders:PatchouliProvider:${patchouli_provider_version}"
+//    localRuntime "xyz.brassgoggledcoders:PatchouliProvider:${patchouli_provider_version}"
 }
 
 compileJava {
@@ -138,7 +134,7 @@ if (System.getenv().CURSEFORGE_KEY) {
         mainFile.changelog = file("$project.rootDir/changelog.md")
         mainFile.changelogType = 'markdown'
 
-        mainFile.addOptional("patchouli")
+//        mainFile.addOptional("patchouli")
     }
 }
 
@@ -156,7 +152,7 @@ if (System.getenv().MODRINTH_KEY) {
         loaders = ["neoforge"]
 
         dependencies {
-            optional.project "patchouli"
+//            optional.project "patchouli"
         }
     }
 }

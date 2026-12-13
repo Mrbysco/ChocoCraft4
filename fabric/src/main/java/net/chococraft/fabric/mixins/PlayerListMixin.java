@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class PlayerListMixin {
 
 	@Inject(method = "remove", at = @At("HEAD"))
-	private void remove(ServerPlayer serverPlayer, CallbackInfo ci) {
-		PlayerQuitEvent.QUIT.invoker().onQuit(serverPlayer);
+	private void remove(ServerPlayer player, CallbackInfo ci) {
+		PlayerQuitEvent.QUIT.invoker().onQuit(player);
 	}
 }

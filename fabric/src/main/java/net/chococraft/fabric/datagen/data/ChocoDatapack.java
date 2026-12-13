@@ -15,7 +15,7 @@ public class ChocoDatapack  extends FabricDynamicRegistryProvider {
 
 	@Override
 	protected void configure(Provider registries, Entries entries) {
-		entries.addAll(registries.lookupOrThrow(Registries.CONFIGURED_FEATURE));
+		entries.addAll(registries.lookupOrThrow(Registries.FEATURE));
 		entries.addAll(registries.lookupOrThrow(Registries.PLACED_FEATURE));
 	}
 

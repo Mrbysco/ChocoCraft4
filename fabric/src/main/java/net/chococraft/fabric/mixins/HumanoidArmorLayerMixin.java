@@ -18,7 +18,7 @@ public abstract class HumanoidArmorLayerMixin<S extends HumanoidRenderState, M e
 
 	@Inject(method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V",
 			at = @At(value = "HEAD"), cancellable = true)
-	public void chococraft_renderArmorPiece(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, ItemStack itemStack, EquipmentSlot equipmentSlot, int i, S humanoidRenderState, CallbackInfo ci) {
+	public void chococraft_renderArmorPiece(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, ItemStack itemStack, EquipmentSlot slot, int lightCoords, S state, CallbackInfo ci) {
 		if (itemStack.getItem() instanceof FabricChocoDisguiseItem) {
 			ci.cancel();
 		}
