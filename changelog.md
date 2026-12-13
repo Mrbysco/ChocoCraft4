@@ -1,2 +1,2 @@
-### Version 0.17.1
-* Fix Chocobo entity attributes not being registered (Fabric only, causing them not to be spawnable on Fabric)
+### Version 0.18.0
+* Update to 26.3
